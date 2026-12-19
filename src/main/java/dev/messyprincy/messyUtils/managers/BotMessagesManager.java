@@ -1,5 +1,6 @@
 package dev.messyprincy.messyUtils.managers;
 
+import dev.messyprincy.messyUtils.MessyUtils;
 import dev.messyprincy.messyUtils.utils.KeyUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -9,6 +10,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class BotMessagesManager {
+    public static final String AI_PREFIX = MessyUtils.instance.getConfig().getString("ai-prefix", "IAMAB0T");
     private static final Set<UUID> enabled = ConcurrentHashMap.newKeySet();
 
     public static void load(Player player) {
