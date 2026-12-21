@@ -1,5 +1,8 @@
 package dev.messyprincy.messyUtils.managers;
 
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
 import java.util.ArrayList;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
@@ -29,9 +32,13 @@ public final class RouletteManager {
         return true;
     }
 
-    public static UUID roulette() {
+    public static Player roulette() {
         int index = ThreadLocalRandom.current().nextInt(volunteer.size());
 
-        return volunteer.get(index);
+        Player player = Bukkit.getPlayer(volunteer.get(index));
+
+        player.kill();
+
+        return player;
     }
 }

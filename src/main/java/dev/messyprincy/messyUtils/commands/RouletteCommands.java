@@ -1,7 +1,6 @@
 package dev.messyprincy.messyUtils.commands;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import dev.messyprincy.messyUtils.interfaces.MessyCommands;
 import dev.messyprincy.messyUtils.managers.RouletteManager;
@@ -47,9 +46,9 @@ public class RouletteCommands implements MessyCommands {
                         .executes(context -> {
                             CommandSender sender = context.getSource().getSender();
 
-                            UUID uuid = RouletteManager.roulette();
+                            Player player = RouletteManager.roulette();
 
-                            MessagesUtil.broadcastMessage(sender.getServer(), Bukkit.getPlayer(uuid).getName() + " has been shot.");
+                            MessagesUtil.broadcastMessage(sender.getServer(), player.getName() + " has been shot.");
 
                             return Command.SINGLE_SUCCESS;
                         }))
