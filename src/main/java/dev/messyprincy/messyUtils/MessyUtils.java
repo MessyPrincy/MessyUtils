@@ -1,21 +1,15 @@
 package dev.messyprincy.messyUtils;
 
-import dev.messyprincy.messyUtils.commands.FunnyCommands;
-import dev.messyprincy.messyUtils.commands.UtilsCommands;
+import dev.messyprincy.messyUtils.commands.*;
 import dev.messyprincy.messyUtils.interfaces.MessyCommands;
 import dev.messyprincy.messyUtils.utils.KeyUtils;
-import dev.messyprincy.messyUtils.commands.BotCommands;
-import dev.messyprincy.messyUtils.commands.StaffChatCommands;
 import dev.messyprincy.messyUtils.listeners.ChatEventsListener;
 import dev.messyprincy.messyUtils.listeners.PlayerConnectionListener;
 import dev.messyprincy.messyUtils.utils.MessagesUtil;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 
 public final class MessyUtils extends JavaPlugin {
     public static MessyUtils instance;
@@ -34,9 +28,10 @@ public final class MessyUtils extends JavaPlugin {
         ArrayList<MessyCommands> commands = new ArrayList<>();
         // Add Commands here to register and add to config
         commands.add(new BotCommands());
-        commands.add(new FunnyCommands());
+        commands.add(new CatCommands());
         commands.add(new StaffChatCommands());
         commands.add(new UtilsCommands());
+        commands.add(new RouletteCommands());
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             for (MessyCommands command : commands) {

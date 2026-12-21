@@ -1,6 +1,7 @@
 package dev.messyprincy.messyUtils.listeners;
 
 import dev.messyprincy.messyUtils.managers.BotMessagesManager;
+import dev.messyprincy.messyUtils.managers.RouletteManager;
 import dev.messyprincy.messyUtils.managers.StaffChatManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -15,6 +16,10 @@ public class PlayerConnectionListener implements Listener {
 
         if (StaffChatManager.isEnabled(player.getUniqueId())) {
             StaffChatManager.setEnabled(player.getUniqueId(), false);
+        }
+
+        if (RouletteManager.isVolunteer(player.getUniqueId())) {
+            RouletteManager.setVolunteer(player.getUniqueId(), false);
         }
 
         BotMessagesManager.unload(player);

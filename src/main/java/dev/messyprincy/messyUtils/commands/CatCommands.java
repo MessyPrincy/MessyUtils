@@ -10,7 +10,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-public class FunnyCommands implements MessyCommands {
+public class CatCommands implements MessyCommands {
     private static final String NAME = "cat";
 
     @Override
