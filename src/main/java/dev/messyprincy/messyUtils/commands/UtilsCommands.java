@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import dev.messyprincy.messyUtils.interfaces.MessyCommands;
 import dev.messyprincy.messyUtils.utils.MessagesUtil;
 import dev.messyprincy.messyUtils.managers.StaffChatManager;
 import dev.messyprincy.messyUtils.utils.PlayerUtils;
@@ -16,9 +17,17 @@ import org.bukkit.entity.Player;
 
 import java.util.List;
 
-public class UtilsCommands {
+public class UtilsCommands implements MessyCommands {
+    private static final String NAME = "messyutils";
+
+    @Override
+    public String getName() {
+        return NAME;
+    }
+
+    @Override
     public LiteralCommandNode<CommandSourceStack> build() {
-        return Commands.literal("messyutils")
+        return Commands.literal(NAME)
                 .then(Commands.literal("velocity")
                         .requires(source -> source.getSender().hasPermission(StaffChatManager.STAFF_PERMISSION))
                         .then(Commands.argument("target", ArgumentTypes.player())

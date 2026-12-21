@@ -3,6 +3,7 @@ package dev.messyprincy.messyUtils.commands;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
+import dev.messyprincy.messyUtils.interfaces.MessyCommands;
 import dev.messyprincy.messyUtils.utils.MessagesUtil;
 import dev.messyprincy.messyUtils.managers.StaffChatManager;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -13,9 +14,17 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
 
-public class StaffChatCommands {
+public class StaffChatCommands implements MessyCommands {
+    private static final String NAME = "staffchat";
+
+    @Override
+    public String getName() {
+        return NAME;
+    }
+
+    @Override
     public LiteralCommandNode<CommandSourceStack> build() {
-        return Commands.literal("staffchat")
+        return Commands.literal(NAME)
                 .requires(source -> source.getSender().hasPermission(StaffChatManager.STAFF_PERMISSION))
                 .executes(context -> {
                     CommandSender sender = context.getSource().getSender();
