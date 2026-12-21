@@ -1,7 +1,7 @@
 package dev.messyprincy.messyUtils.listeners;
 
 import dev.messyprincy.messyUtils.managers.BotMessagesManager;
-import dev.messyprincy.messyUtils.utils.LoggerUtil;
+import dev.messyprincy.messyUtils.utils.MessagesUtil;
 import dev.messyprincy.messyUtils.managers.StaffChatManager;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
@@ -19,7 +19,7 @@ public class ChatEventsListener implements Listener {
 
         if (StaffChatManager.isEnabled(uuid)) {
             e.setCancelled(true);
-            LoggerUtil.sendStaffMessage(e.getPlayer(), e.message());
+            MessagesUtil.sendStaffMessage(e.getPlayer(), e.message());
             return;
         }
 
@@ -28,7 +28,7 @@ public class ChatEventsListener implements Listener {
             String messageString = PlainTextComponentSerializer.plainText().serialize(e.message());
             messageString = messageString.replace(BotMessagesManager.AI_PREFIX, "");
 
-            LoggerUtil.sendAiMessage(e.getPlayer(), Component.text(messageString));
+            MessagesUtil.sendAiMessage(e.getPlayer(), Component.text(messageString));
         }
     }
 }

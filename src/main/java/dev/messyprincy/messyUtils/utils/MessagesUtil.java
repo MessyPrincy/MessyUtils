@@ -7,10 +7,11 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
+import org.bukkit.Server;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-public final class LoggerUtil {
+public final class MessagesUtil {
     private static final Component introText = Component.text("[")
             .color(TextColor.color(0x46B7DB))
             .append(Component.text("Meßy's Utils")
@@ -96,5 +97,9 @@ public final class LoggerUtil {
             }
         }
         Bukkit.getConsoleSender().sendMessage(formatted);
+    }
+
+    public static void broadcastMessage(Server server, String text) {
+        server.broadcast(introText.append(Component.text(text)));
     }
 }

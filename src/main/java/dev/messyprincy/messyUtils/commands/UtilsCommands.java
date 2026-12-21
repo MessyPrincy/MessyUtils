@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import dev.messyprincy.messyUtils.utils.LoggerUtil;
+import dev.messyprincy.messyUtils.utils.MessagesUtil;
 import dev.messyprincy.messyUtils.managers.StaffChatManager;
 import dev.messyprincy.messyUtils.utils.PlayerUtils;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -33,7 +33,7 @@ public class UtilsCommands {
                                                             List<Player> targets = resolver.resolve(context.getSource());
 
                                                             if (targets.isEmpty()) {
-                                                                LoggerUtil.sendErrorMessage(sender, "No players matched your selector");
+                                                                MessagesUtil.sendErrorMessage(sender, "No players matched your selector");
                                                                 return Command.SINGLE_SUCCESS;
                                                             }
 
@@ -45,7 +45,7 @@ public class UtilsCommands {
                                                                 PlayerUtils.setVelocity(target, yaw, pitch, power);
                                                             }
 
-                                                            LoggerUtil.sendSuccessMessage(sender, "Set velocity for " + targets.size() + " player(s)");
+                                                            MessagesUtil.sendSuccessMessage(sender, "Set velocity for " + targets.size() + " player(s)");
                                                             return Command.SINGLE_SUCCESS;
                                                         })))))
                 )

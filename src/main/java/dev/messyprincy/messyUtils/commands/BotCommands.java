@@ -2,7 +2,7 @@ package dev.messyprincy.messyUtils.commands;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import dev.messyprincy.messyUtils.utils.LoggerUtil;
+import dev.messyprincy.messyUtils.utils.MessagesUtil;
 import dev.messyprincy.messyUtils.managers.BotMessagesManager;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -18,13 +18,13 @@ public class BotCommands {
                     Entity executor = context.getSource().getExecutor();
 
                     if (!(executor instanceof Player player)) {
-                        LoggerUtil.sendErrorMessage(sender, "Only players can use this command!");
+                        MessagesUtil.sendErrorMessage(sender, "Only players can use this command!");
                         return Command.SINGLE_SUCCESS;
                     }
 
                     boolean now = BotMessagesManager.toggle(player);
 
-                    LoggerUtil.sendSuccessMessage(player, "Ai Chatbots messages have been " + (now ? "enabled" : "disabled"));
+                    MessagesUtil.sendSuccessMessage(player, "Ai Chatbots messages have been " + (now ? "enabled" : "disabled"));
                     return Command.SINGLE_SUCCESS;
                 })
                 .build();

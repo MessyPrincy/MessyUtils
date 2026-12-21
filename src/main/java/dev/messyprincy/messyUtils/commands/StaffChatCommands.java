@@ -3,7 +3,7 @@ package dev.messyprincy.messyUtils.commands;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import dev.messyprincy.messyUtils.utils.LoggerUtil;
+import dev.messyprincy.messyUtils.utils.MessagesUtil;
 import dev.messyprincy.messyUtils.managers.StaffChatManager;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -22,13 +22,13 @@ public class StaffChatCommands {
                     Entity executor = context.getSource().getExecutor();
 
                     if (!(executor instanceof Player player)) {
-                        LoggerUtil.sendErrorMessage(sender, "Only players can use this command!");
+                        MessagesUtil.sendErrorMessage(sender, "Only players can use this command!");
                         return Command.SINGLE_SUCCESS;
                     }
 
                     boolean now = StaffChatManager.toggle(player.getUniqueId());
 
-                    LoggerUtil.sendSuccessMessage(player, "Staff chat has been " + (now ? "enabled" : "disabled"));
+                    MessagesUtil.sendSuccessMessage(player, "Staff chat has been " + (now ? "enabled" : "disabled"));
                     return Command.SINGLE_SUCCESS;
                 })
                 .then(Commands.argument("message", StringArgumentType.greedyString())
@@ -37,14 +37,14 @@ public class StaffChatCommands {
                             Entity executor = context.getSource().getExecutor();
 
                             if (!(executor instanceof Player player)) {
-                                LoggerUtil.sendErrorMessage(sender, "Only players can use this command!");
+                                MessagesUtil.sendErrorMessage(sender, "Only players can use this command!");
                                 return Command.SINGLE_SUCCESS;
                             }
 
                             String message = context.getArgument("message", String.class);
                             Component componentMessage = Component.text(message);
 
-                            LoggerUtil.sendStaffMessage(player, componentMessage);
+                            MessagesUtil.sendStaffMessage(player, componentMessage);
                             return Command.SINGLE_SUCCESS;
                         }))
                 .build();
