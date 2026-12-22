@@ -1,6 +1,8 @@
 package dev.messyprincy.messyUtils.managers;
 
 import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
+import org.bukkit.advancement.Advancement;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -8,18 +10,18 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class RouletteManager {
-    private static final ArrayList<UUID> volunteer = new ArrayList<>();
+    private static final ArrayList<UUID> volunteers = new ArrayList<>();
 
     public static boolean isVolunteer(UUID uuid) {
-        return volunteer.contains(uuid);
+        return volunteers.contains(uuid);
     }
 
     public static void setVolunteer(UUID uuid, boolean set) {
         if (set) {
-            volunteer.add(uuid);
+            volunteers.add(uuid);
             return;
         }
-        volunteer.remove(uuid);
+        volunteers.remove(uuid);
     }
 
     public static boolean toggleVolunteer(UUID uuid) {
@@ -33,12 +35,27 @@ public final class RouletteManager {
     }
 
     public static Player roulette() {
-        int index = ThreadLocalRandom.current().nextInt(volunteer.size());
+        int index = ThreadLocalRandom.current().nextInt(volunteers.size());
 
-        Player player = Bukkit.getPlayer(volunteer.get(index));
+        Player demon = Bukkit.getPlayer(volunteers.get(index));
 
-        player.kill();
+        demon.kill();
 
-        return player;
+        for (UUID volunteer : volunteers) {
+            Player player = Bukkit.getPlayer(volunteer);
+
+            if (player != null && player != demon) {
+                giveDemonsShot(player);
+            }
+        }
+
+        return demon;
+    }
+
+    private static void giveDemonsShot(Player player) {
+        Advancement adv = Bukkit.getAdvancement(new NamespacedKey("wilkolak", "wilkolak/demons_shot"));
+        if (adv == null) return;
+
+        adv.getCriteria().forEach(player.getAdvancementProgress(adv)::awardCriteria);
     }
 }
