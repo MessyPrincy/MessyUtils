@@ -34,6 +34,10 @@ public final class RouletteManager {
         return true;
     }
 
+    public static boolean hasVolunteers() {
+        return !volunteers.isEmpty();
+    }
+
     public static Player roulette() {
         int index = ThreadLocalRandom.current().nextInt(volunteers.size());
 

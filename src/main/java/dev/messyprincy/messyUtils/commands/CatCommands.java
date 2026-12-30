@@ -6,6 +6,7 @@ import dev.messyprincy.messyUtils.interfaces.MessyCommands;
 import dev.messyprincy.messyUtils.utils.MessagesUtil;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
+import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -30,7 +31,8 @@ public class CatCommands implements MessyCommands {
                         return Command.SINGLE_SUCCESS;
                     }
 
-                    MessagesUtil.broadcastMessage(executor.getServer(), player.getName() + " meow'd");
+                    MessagesUtil.broadcastMessageNoPrefix(executor.getServer(), player.getName() + " meow'd");
+                    executor.getWorld().playSound(executor.getLocation(), Sound.ENTITY_CAT_STRAY_AMBIENT, 1.0f, 1.0f);
 
                     return Command.SINGLE_SUCCESS;
                 })

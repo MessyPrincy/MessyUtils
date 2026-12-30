@@ -46,6 +46,11 @@ public class RouletteCommands implements MessyCommands {
                         .executes(context -> {
                             CommandSender sender = context.getSource().getSender();
 
+                            if (!RouletteManager.hasVolunteers()) {
+                                MessagesUtil.sendErrorMessage(sender, "Nobody has registered for roulette!");
+                                return Command.SINGLE_SUCCESS;
+                            }
+
                             Player player = RouletteManager.roulette();
 
                             MessagesUtil.broadcastMessage(sender.getServer(), player.getName() + " has been shot.");

@@ -102,4 +102,9 @@ public final class MessagesUtil {
     public static void broadcastMessage(Server server, String text) {
         server.broadcast(introText.append(Component.text(text)));
     }
+
+    public static void broadcastMessageNoPrefix(Server server, String text) {
+        server.broadcast(Component.text(text)
+                .color(TextColor.color(0xF7A518)));
+    }
 }
