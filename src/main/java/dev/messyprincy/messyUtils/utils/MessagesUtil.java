@@ -12,7 +12,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 public final class MessagesUtil {
-    private static final Component introText = Component.text("[")
+    public static final Component introText = Component.text("[")
             .color(TextColor.color(0x46B7DB))
             .append(Component.text("Meßy's Utils")
                     .color(TextColor.color(0xD94198)))

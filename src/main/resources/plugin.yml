@@ -9,6 +9,9 @@ load: POSTWORLD
 
 authors: [ MessyPrincy ]
 
+softdepend:
+  - LuckPerms
+
 permissions:
   messyutils.staff:
     description: Allows use of staff chat
