@@ -50,8 +50,8 @@ public class ChatEventsListener implements Listener {
         Player player = e.getPlayer();
 
         ByteArrayDataOutput out = ByteStreams.newDataOutput();
-        out.writeUTF("MessageRaw");
-        out.writeUTF("ALL");
+        out.writeUTF("ComponentMessage");
+        out.writeUTF("OTHER");
 
         out.writeUTF(GsonComponentSerializer.gson().serialize(getComponentMessage(player, e.message())));
 
