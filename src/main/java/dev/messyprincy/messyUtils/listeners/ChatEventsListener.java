@@ -75,7 +75,7 @@ public class ChatEventsListener implements Listener {
                     .append(message);
         }
 
-        return MessagesUtil.introText
+        return MessagesUtil.INTRO_TEXT
                 .append(Component.text(player.getName()))
                 .append(Component.text(": "))
                 .append(message);

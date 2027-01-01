@@ -12,7 +12,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 public final class MessagesUtil {
-    public static final Component introText = Component.text("[")
+    public static final Component INTRO_TEXT = Component.text("[")
             .color(TextColor.color(0x46B7DB))
             .append(Component.text("Meßy's Utils")
                     .color(TextColor.color(0xD94198)))
@@ -38,13 +38,13 @@ public final class MessagesUtil {
     }
 
     public static void sendSuccessMessage(Player player, String text) {
-        player.sendMessage(introText.append(
+        player.sendMessage(INTRO_TEXT.append(
                 Component.text(text)
         ));
     }
 
     public static void sendErrorMessage(Player player, String text) {
-        player.sendMessage(introText.append(
+        player.sendMessage(INTRO_TEXT.append(
                 Component.text(text).color(NamedTextColor.RED)
         ));
     }
@@ -100,7 +100,7 @@ public final class MessagesUtil {
     }
 
     public static void broadcastMessage(Server server, String text) {
-        server.broadcast(introText.append(Component.text(text)));
+        server.broadcast(INTRO_TEXT.append(Component.text(text)));
     }
 
     public static void broadcastMessageNoPrefix(Server server, String text) {
